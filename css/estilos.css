@@ -1,0 +1,571 @@
+/* =========================
+   Reset y base
+========================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: Arial, sans-serif;
+    background: #121212; /* fondo negro oscuro */
+    color: #e0e0e0;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+a { text-decoration: none; color: inherit; }
+
+/* =========================
+   Header - Desktop
+========================= */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, #0f0f0f, #1a1a1a);
+    color: #fff;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+.header.scrolled {
+    padding: 15px 30px;
+    background: linear-gradient(90deg, #0a0a0a, #111111);
+}
+
+.header .logo a {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #4da6ff; 
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    transition: font-size 0.3s ease;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nav-link {
+    color: #4da6ff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.nav-link:hover {
+    background-color: rgba(77,166,255,0.2);
+    transform: scale(1.05);
+}
+
+/* =========================
+   Menú Hamburguesa para Móvil
+========================= */
+.menu-toggle {
+    display: none; /* Oculto en desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.8rem;
+    color: #4da6ff;
+    padding: 5px;
+    border-radius: 4px;
+    transition: all 0.3s;
+    z-index: 1001;
+}
+
+.menu-toggle:hover {
+    background-color: rgba(77,166,255,0.1);
+    transform: scale(1.1);
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: #4da6ff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Menú desplegable */
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #0a0a0a, #151515);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    border-top: 1px solid #333;
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.mobile-menu.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+}
+
+.mobile-nav-link {
+    color: #4da6ff;
+    padding: 15px 20px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border-bottom: 1px solid #333;
+    text-align: left;
+}
+
+.mobile-nav-link:last-child {
+    border-bottom: none;
+}
+
+.mobile-nav-link:hover {
+    background-color: rgba(77,166,255,0.1);
+    padding-left: 25px;
+}
+
+/* =========================
+   Footer
+========================= */
+.footer {
+    background: linear-gradient(90deg, #0f0f0f, #1a1a1a);
+    color: #e0e0e0;
+    text-align: center;
+    padding: 20px 30px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.5);
+}
+
+.footer p { margin: 0; }
+
+/* =========================
+   Container
+========================= */
+.container { 
+    padding: 20px; 
+    max-width: 1200px; 
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* =========================
+   Galería de fotos - Desktop (3 columnas)
+========================= */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas desktop */
+    gap: 25px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.card {
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+    /* Hacer las cards cuadradas */
+    aspect-ratio: 1 / 1;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+}
+
+.card-img {
+    width: 100%;
+    height: 70%; /* Ajuste para mantener el aspecto cuadrado */
+    object-fit: cover;
+    transition: transform 0.3s;
+    border-bottom: 1px solid #333;
+}
+
+.card-img:hover { transform: scale(1.05); }
+
+.card-body {
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 30%; /* Resto para el cuerpo de la card */
+    flex: 1;
+}
+
+.autor { font-weight: bold; color: #4da6ff; font-size: x-large }
+
+/* =========================
+   Botón de like mejorado
+========================= */
+.btn-like {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4rem; /* Aumentado de 1rem */
+    font-weight: bold;
+    color: #ff4d6d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 44px; /* Tamaño fijo para mejor click */
+    height: 44px;
+    border-radius: 50%;
+    position: relative;
+}
+
+/* Efecto de pulso al pasar el ratón */
+.btn-like:hover {
+    transform: scale(1.4); /* Aumentado de 1.2 */
+    color: #ff7373;
+    background-color: rgba(255, 77, 109, 0.1);
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.3);
+}
+
+/* Efecto de "latido" cuando está activo (liked) */
+.btn-like.liked {
+    color: #ff2e4d;
+    animation: heartbeat 0.5s ease-in-out;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.5); }
+    50% { transform: scale(1.2); }
+    75% { transform: scale(1.4); }
+    100% { transform: scale(1.3); }
+}
+
+/* Contador de votos más prominente */
+.votos {
+    color: #ff4d6d;
+    font-weight: bold;
+    font-size: 1.1rem; /* Aumentado */
+    margin-left: 5px;
+}
+
+/* =========================
+   Botones generales
+========================= */
+.btn {
+    background: #0f4da6; 
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: #2673e6; 
+    transform: scale(1.05);
+}
+.full { width: 100%; }
+
+/* =========================
+   Formularios login/registro
+========================= */
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.auth-form {
+    background: #1a1a1a;
+    padding: 30px;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+}
+
+.auth-form:hover { transform: translateY(-5px); }
+
+.input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #0f0f0f;
+    color: #e0e0e0;
+    transition: border 0.2s;
+}
+
+.input:focus {
+    border-color: #4da6ff;
+    outline: none;
+}
+
+.link {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    color: #4da6ff;
+    font-weight: 500;
+}
+
+.link:hover { text-decoration: underline; }
+
+/* =========================
+   Responsive
+========================= */
+
+/* Tablets: 768px - 1024px - 2 columnas */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablets */
+        gap: 20px;
+    }
+    
+    .header .logo a {
+        font-size: 1.5rem; /* Título más pequeño */
+    }
+    
+    .nav-link {
+        padding: 10px 18px; /* Botones más grandes */
+        font-size: 1rem;
+    }
+    
+    /* Mejora para tablets - botón de like */
+    .btn-like {
+        font-size: 1.5rem;
+        width: 46px;
+        height: 46px;
+    }
+    
+    .btn-like:hover {
+        transform: scale(1.3);
+    }
+    
+    .votos {
+        font-size: 1.15rem;
+    }
+}
+
+/* Tablets pequeñas y móviles grandes: 2 columnas */
+@media (max-width: 768px) and (min-width: 481px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+        gap: 16px;
+        padding: 0 10px;
+    }
+    
+    .header {
+        padding: 15px 20px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .header .logo a {
+        font-size: 1.4rem; /* Título más pequeño */
+    }
+    
+    /* Mostrar menú hamburguesa en tablets y móviles */
+    .menu-toggle {
+        display: block;
+    }
+    
+    /* Ocultar navegación normal */
+    .nav {
+        display: none;
+    }
+    
+    .container {
+        padding: 15px 10px;
+    }
+    
+    .card-body {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+    
+    /* Mejora para móviles grandes - botón de like */
+    .btn-like {
+        font-size: 1.6rem; /* Más grande en móviles */
+        width: 50px;
+        height: 50px;
+    }
+    
+    .btn-like:hover {
+        transform: scale(1.3);
+    }
+    
+    /* Efecto táctil para móviles */
+    .btn-like:active {
+        transform: scale(1.2);
+        background-color: rgba(255, 77, 109, 0.2);
+    }
+    
+    .votos {
+        font-size: 1.2rem; /* Más grande en móviles */
+    }
+}
+
+/* Móviles: hasta 480px - 1 columna */
+@media (max-width: 480px) {
+    .galeria {
+        grid-template-columns: 1fr; /* 1 columna */
+        gap: 15px;
+        padding: 0 10px;
+    }
+    
+    .header {
+        padding: 12px 15px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+    }
+    
+    .header .logo {
+        text-align: left;
+    }
+    
+    .header .logo a {
+        font-size: 1.3rem; /* Título más pequeño */
+    }
+    
+    /* Mostrar menú hamburguesa */
+    .menu-toggle {
+        display: block;
+        font-size: 1.6rem;
+    }
+    
+    .menu-toggle .bar {
+        width: 22px;
+        height: 2.5px;
+    }
+    
+    /* Ocultar navegación normal */
+    .nav {
+        display: none;
+    }
+    
+    .container {
+        padding: 12px 8px;
+    }
+    
+    .card {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+    
+    /* Para pantallas muy pequeñas, ajustamos el padding del card-body */
+    .card-body {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+    
+    /* Botón de like para móvil */
+    .btn-like-mobile {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70%;
+        background: rgba(0,0,0,0.3);
+        color: rgba(255,255,255,0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2rem;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        opacity: 0;
+    }
+    
+    .btn-like-mobile:active,
+    .btn-like-mobile:hover {
+        opacity: 1;
+        background: rgba(255,77,109,0.2);
+        color: #ff4d6d;
+    }
+    
+    /* Mejora para móviles pequeños - botón de like */
+    .btn-like {
+        font-size: 1.5rem;
+        width: 46px;
+        height: 46px;
+    }
+    
+    .btn-like:active {
+        transform: scale(1.2);
+        background-color: rgba(255, 77, 109, 0.2);
+    }
+    
+    .votos {
+        font-size: 1.15rem;
+    }
+}
+
+/* Pantallas muy grandes */
+@media (min-width: 1201px) {
+    .galeria {
+        grid-template-columns: repeat(4, 1fr); /* 4 columnas en pantallas muy grandes */
+    }
+    
+    /* Versión extra grande para pantallas grandes - botón de like */
+    .btn-like {
+        font-size: 1.6rem;
+        width: 48px;
+        height: 48px;
+    }
+    
+    .btn-like:hover {
+        transform: scale(1.5);
+    }
+}
+
+/* Ajuste para mantener el aspecto cuadrado en todos los dispositivos */
+.card {
+    /* Propiedad que mantiene la relación de aspecto 1:1 */
+    aspect-ratio: 1 / 1;
+}
+
+/* Fallback para navegadores que no soportan aspect-ratio */
+@supports not (aspect-ratio: 1 / 1) {
+    .card::before {
+        content: "";
+        display: block;
+        padding-top: 100%; /* Crea un cuadrado perfecto */
+    }
+    
+    .card-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
